@@ -11,3 +11,11 @@ wheels/
 # Secrets and local data
 .env
 *.db
+
+.env
+.env.*
+!.env.example
+*.db
+__pycache__/
+.venv/
+venv/

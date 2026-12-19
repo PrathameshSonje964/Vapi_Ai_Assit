@@ -1,27 +1,30 @@
-from sqlalchemy import String, create_engine
-from sqlalchemy.orm import session, declarative_base , sessionmaker 
-from sqlalchemy import Column, Integer, DateTime
 
-DATABASE_URL = "sqlite:///./appoinment_db.db"
+import os
+from dotenv import load_dotenv
+from sqlalchemy import create_engine
+from sqlalchemy.orm import declarative_base, sessionmaker
 
-engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
-SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+load_dotenv()
+
+DATABASE_URL = os.getenv("DATABASE_URL")
+
+if not DATABASE_URL:
+    raise RuntimeError("DATABASE_URL is not configured.")
+
+engine = create_engine(
+    DATABASE_URL.replace(
+        "postgresql://",
+        "postgresql+psycopg://",
+        1
+    ),
+    pool_pre_ping=True,
+    connect_args={"prepare_threshold": None},
+)
+
+SessionLocal = sessionmaker(
+    autocommit=False,
+    autoflush=False,
+    bind=engine
+)
 
 Base = declarative_base()
-
-class appoinment(Base):
-    __tablename__ = "appoinments"
-
-    id = Column(Integer, primary_key=True, index=True)
-    name = Column(String, index=True)
-    date = Column(String, index=True)
-    time = Column(String, index=True)
-    
-    
-    
-    
-def init_db(): 
-    Base.metadata.create_all(bind=engine)
-
-init_db()
-
