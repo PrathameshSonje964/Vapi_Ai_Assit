@@ -18,14 +18,14 @@ if not DATABASE_URL:
 if DATABASE_URL.startswith("postgresql://"):
     DATABASE_URL = DATABASE_URL.replace(
         "postgresql://",
-        "postgresql+psycopg://",
+        "postgresql+psycopg2://",
         1
     )
 
 engine = create_engine(
     DATABASE_URL,
-    pool_pre_ping=True,
-    connect_args={"prepare_threshold": None},
+    pool_pre_ping=True
+    
 )
 
 SessionLocal = sessionmaker(
