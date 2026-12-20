@@ -12,6 +12,18 @@ An AI voice assistant that books and cancels doctor appointments over the phone.
 - Phone numbers stored with each appointment
 - Streamlit dashboard for booking, cancelling, calling and viewing appointments
 - SQLite database (`appoinment_db.db`) through SQLAlchemy
+  
+## 🚀 Live Deployment
+
+**Backend URL:** https://vapi-ai-assit.onrender.com
+
+**API Documentation (Swagger):** https://vapi-ai-assit.onrender.com/docs
+
+**Appointments API:** https://vapi-ai-assit.onrender.com/appointments
+
+**Hosting:** Render (Free Tier)
+
+**Database:** Supabase PostgreSQL
 
 ## How it works
 
